@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Control de empleados</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <base href="http://localhost:8090/">
+</head>
+<body>
+    <div th:replace="/fragments/navigation::header"></div>
+    <br>
+    <h2 class="text-warning text-center">Control de empleados</h2>
+    <hr>
+    <div class="m-3 mx-auto" style="width: 85%;">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <td>Id</td>
+                    <td>Nombre Completo</td>
+                    <td>Salario</td>
+                    <td>Departamento</td>
+                    <td>Acciones</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="empleado: ${empleados}">
+                    <td th:text="${empleado.id}"></td>
+                    <td th:text="${empleado.nombre_completo}"></td>
+                    <td th:text="${empleado.salario}"></td>
+                    <td th:text="${empleado.departamento != null? empleado.departamento.id : 'Sin depto'}"></td>
+                    <td>
+                        <a class="btn btn-warning mx-2" th:href="@{/empleado/editar/{id}(id=${empleado.id})}">Editar</a>
+                        <a class="btn btn-danger mx-2" th:href="@{/empleado/eliminar/{id}(id=${empleado.id})}">Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <a class="btn btn-primary" th:href="@{/empleado/crear}">Crear Empleado</a>
+</body>
+</html>

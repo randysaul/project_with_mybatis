@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalles por Proyecto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <div th:replace="/fragments/navigation::header"></div>
+    <h2 class="text-success m-2">Información del proyecto <span th:text="${proyecto.id + ' ' + proyecto.nombre}"></span></h2>
+    <br>
+    <hr>
+    <h3 class="text-info">Empleados dentro del proyecto</h3>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3" th:each="emp: ${empleados_dentro_proyecto}">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${emp.id + ' ' + emp.nombre_completo}"></h5>
+                        <p class="card-text" th:text="${emp.departamento.nombre}"></p>
+                        <p class="card-text" th:text="${emp.departamento.ubicacion}"></p><br>
+                        <a class="btn btn-warning mx-2" th:href="@{/proyecto/desasignar/{id_proyecto}/empleado/{id_empleado}(id_proyecto=${proyecto.id}, id_empleado=${emp.id})}">Desasignar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <h3 class="text-warning">Empleados fuera del proyecto</h3>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3" th:each="emp: ${empleados_fuera_proyecto}">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${emp.id + ' ' + emp.nombre_completo}"></h5>
+                        <p class="card-text" th:text="${emp.departamento.nombre}"></p>
+                        <p class="card-text" th:text="${emp.departamento.ubicacion}"></p><br>
+                        <a class="btn btn-success mx-2" th:href="@{/proyecto/asignar/{id_proyecto}/empleado/{id_empleado}(id_proyecto=${proyecto.id}, id_empleado=${emp.id})}">Asignar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+</body>
+</html>
